@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Property Value Enhancer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f3f6f8;
+      --panel:#ffffff;
+      --accent:#0b84b2;
+      --accent-2:#2b9bd6;
+      --muted:#6b7280;
+      --radius:12px;
+      --shadow: 0 12px 34px rgba(10,40,80,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:linear-gradient(180deg,#eef6fb,#f7fbff);
+      color:#0b2540;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1fr 480px;
+      gap:40px;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+    }
+
+    /* left: illustration + pitch */
+    .hero {
+      max-width:720px;
+      padding:36px;
+      border-radius:14px;
+      background:linear-gradient(135deg, rgba(11,92,138,0.08), rgba(43,155,214,0.03));
+      box-shadow:var(--shadow);
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;margin-bottom:18px;
+    }
+    .brand .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;color:white;font-weight:800;font-size:18px;
+    }
+    .hero h1{margin:0;font-size:28px;line-height:1.03}
+    .hero p{margin-top:10px;color:var(--muted);font-size:15px}
+
+    .features{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+    .feature{background:white;border-radius:10px;padding:10px 12px;box-shadow:0 6px 18px rgba(10,40,80,0.04);font-size:14px;color:#123}
+
+    /* right: login panel */
+    .panel{
+      background:var(--panel);
+      padding:26px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      width:100%;
+      max-width:480px;
+    }
+    .panel h2{margin:0 0 8px;font-size:20px}
+    .panel p.lead{margin:0 0 18px;color:var(--muted);font-size:14px}
+
+    .form-group{margin-bottom:12px}
+    label{display:block;font-size:13px;color:#234;border-bottom:0;margin-bottom:6px}
+    input[type="email"], input[type="password"]{
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid #dbe7ef;
+      font-size:14px;
+    }
+    .row{display:flex;gap:10px;align-items:center}
+    .checkbox{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+    .btn{
+      display:inline-block;padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:700;cursor:pointer;
+    }
+    .btn.ghost{background:transparent;border:1px solid rgba(10,40,80,0.06);color:var(--accent)}
+
+    .help{margin-top:12px;color:var(--muted);font-size:13px}
+    .hint{margin-top:14px;padding:10px;border-radius:10px;background:#f8fbff;border:1px solid rgba(11,92,138,0.06);font-size:13px;color:#043d52}
+
+    .error{color:#b42318;font-size:13px;margin-top:6px}
+
+    .show-pass{position:relative}
+    .show-pass button{position:absolute;right:8px;top:8px;background:transparent;border:none;color:var(--muted);cursor:pointer;padding:6px;border-radius:6px}
+
+    .footer-note{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
+
+    /* small screens */
+    @media (max-width:980px){
+      .wrap{grid-template-columns:1fr; padding:20px; gap:20px}
+      .hero{order:2}
+      .panel{order:1}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap" role="main">
+    <!-- hero / pitch -->
+    <aside class="hero" aria-hidden="false">
+      <div class="brand">
+        <div class="logo">PV</div>
+        <div style="font-weight:700">Property Value Enhancer</div>
+      </div>
+
+      <h1>Welcome back — sign in to continue</h1>
+      <p>Access curated home-improvement recommendations and manage your property submissions. Admins can curate suggestions and moderate listings.</p>
+
+      <div class="features" aria-hidden="false">
+        <div class="feature">Personalized suggestions</div>
+        <div class="feature">Budget-based filters</div>
+        <div class="feature">Admin content management</div>
+        <div class="feature">Mobile-friendly UI</div>
+      </div>
+
+      <div class="hint" style="margin-top:20px">
+        Demo accounts (for testing):
+        <div style="margin-top:6px;font-weight:600">User: user@test.com • pass: user123</div>
+        <div style="margin-top:4px;font-weight:600">Admin: admin@test.com • pass: admin123</div>
+      </div>
+    </aside>
+
+    <!-- login panel -->
+    <section class="panel" aria-labelledby="login-title">
+      <h2 id="login-title">Sign in to your account</h2>
+      <p class="lead">Secure login — demo credentials available above. Use Enter to submit.</p>
+
+      <form id="loginForm" autocomplete="on" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          <div id="emailErr" class="error" aria-live="polite" style="display:none"></div>
+        </div>
+
+        <div class="form-group show-pass">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Enter password" required>
+          <button id="togglePass" type="button" aria-label="Show password">Show</button>
+          <div id="passErr" class="error" aria-live="polite" style="display:none"></div>
+        </div>
+
+        <div class="form-group row" style="justify-content:space-between;align-items:center;margin-top:6px">
+          <label class="checkbox"><input id="remember" type="checkbox"> Remember me</label>
+          <a href="#" id="forgotLink" style="color:var(--accent);font-weight:600;text-decoration:none">Forgot?</a>
+        </div>
+
+        <div class="form-group" style="margin-top:14px">
+          <button id="loginBtn" class="btn" type="submit">Sign in</button>
+          <button id="guestBtn" type="button" class="btn ghost" style="margin-left:10px">Continue as guest</button>
+        </div>
+
+        <div id="formMsg" class="error" style="display:none"></div>
+      </form>
+
+      <div class="footer-note">
+        Don't have an account? <a href="#" id="registerLink" style="color:var(--accent);font-weight:700">Register (demo)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- simple forgot password modal (native prompt fallback) -->
+  <script>
+    (function(){
+      // Demo credential store (in real app, server-side auth)
+      const demoUsers = [
+        {email:'user@test.com', password:'user123', role:'user'},
+        {email:'admin@test.com', password:'admin123', role:'admin'}
+      ];
+
+      // elements
+      const form = document.getElementById('loginForm');
+      const emailEl = document.getElementById('email');
+      const passEl = document.getElementById('password');
+      const loginBtn = document.getElementById('loginBtn');
+      const guestBtn = document.getElementById('guestBtn');
+      const remember = document.getElementById('remember');
+      const emailErr = document.getElementById('emailErr');
+      const passErr = document.getElementById('passErr');
+      const formMsg = document.getElementById('formMsg');
+      const togglePass = document.getElementById('togglePass');
+      const forgotLink = document.getElementById('forgotLink');
+      const registerLink = document.getElementById('registerLink');
+
+      // load remembered email
+      const remembered = localStorage.getItem('pve_remembered_email');
+      if(remembered){ emailEl.value = remembered; remember.checked = true; }
+
+      // show/hide password
+      togglePass.addEventListener('click', ()=> {
+        if(passEl.type === 'password'){ passEl.type = 'text'; togglePass.textContent = 'Hide'; }
+        else { passEl.type = 'password'; togglePass.textContent = 'Show'; }
+        passEl.focus();
+      });
+
+      // basic validators
+      function validateEmail(v){ return /\S+@\S+\.\S+/.test(v); }
+      function clearErrors(){ emailErr.style.display='none'; passErr.style.display='none'; formMsg.style.display='none'; }
+
+      // submit handler
+      form.addEventListener('submit', function(e){
+        e.preventDefault(); clearErrors();
+        const email = (emailEl.value || '').trim();
+        const password = (passEl.value || '').trim();
+
+        if(!email){ emailErr.textContent = 'Please enter email.'; emailErr.style.display='block'; emailEl.focus(); return; }
+        if(!validateEmail(email)){ emailErr.textContent = 'Please enter a valid email.'; emailErr.style.display='block'; emailEl.focus(); return; }
+        if(!password){ passErr.textContent = 'Please enter password.'; passErr.style.display='block'; passEl.focus(); return; }
+
+        // check demo credentials
+        const user = demoUsers.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+        if(!user){
+          formMsg.textContent = 'Invalid email or password. Use demo credentials shown on the left.';
+          formMsg.style.display = 'block';
+          return;
+        }
+
+        // remember email if requested
+        if(remember.checked){ localStorage.setItem('pve_remembered_email', email); } else { localStorage.removeItem('pve_remembered_email'); }
+
+        // set a demo session token (for client-only demo)
+        const session = { email: user.email, role: user.role, token: 'demo-'+Date.now() };
+        localStorage.setItem('pve_session', JSON.stringify(session));
+
+        // show success then redirect
+        loginBtn.textContent = 'Signing in...';
+        loginBtn.disabled = true;
+        setTimeout(()=> {
+          // redirect to main app (change path if your main file is different)
+          window.location.href = 'index.html';
+        }, 700);
+      });
+
+      // guest continue
+      guestBtn.addEventListener('click', ()=> {
+        const session = { email: 'guest@local', role: 'guest', token: 'guest-'+Date.now() };
+        localStorage.setItem('pve_session', JSON.stringify(session));
+        window.location.href = 'index.html';
+      });
+
+      // forgot password (demo)
+      forgotLink.addEventListener('click', (e)=> {
+        e.preventDefault();
+        const em = prompt('Enter your email to receive reset instructions (demo):', emailEl.value || '');
+        if(em && validateEmail(em)){
+          alert('If this were a real app, we would send a reset link to ' + em + '. (Demo mode)');
+        } else if(em){
+          alert('Please enter a valid email address.');
+        }
+      });
+
+      registerLink.addEventListener('click', (e)=> {
+        e.preventDefault();
+        alert('Registration is not implemented in this demo. Use demo accounts provided on the left.');
+      });
+
+      // small UX: Enter on password triggers submit (handled by form)
+      // Accessibility helpers: focus first input
+      emailEl.focus();
+    })();
+  </script>
+</body>
+</html>
+\
